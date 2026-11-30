@@ -113,9 +113,12 @@ print(describe(name: "鈴木", in: scoreOf))
 // 演習1: ?? を使って、山田一郎と鈴木の点数を取り出してください
 //        名簿に無い人は 0 点として扱います
 
-var yamadaScore = -1
-var suzukiPoint = -1
+// ここれら修正
+var yamadaScore = scoreOf["山田一郎"] ?? 0
+var suzukiPoint = scoreOf["鈴木"] ?? 0
 // ここに書く
+
+
 
 check("演習1 山田一郎は91点", yamadaScore == 91)
 check("演習1 鈴木は名簿に無いので0点", suzukiPoint == 0)
@@ -156,3 +159,101 @@ check("演習3 鈴木は名簿にありません", judge(name: "鈴木", in: sco
 //  連鎖して呼ぶ         if (s != null) s.length();        s?.count
 //  標準ライブラリの型    Optional<String>（Java 8 以降）     T? は言語そのものの機能
 //  取り違えたとき        NullPointerException（実行時）      コンパイル時にエラー。! を書いたときだけ実行時に落ちる
+
+
+// STEP2:
+let taro = scoreOf["電子太郎"]
+print(type(of: taro)) // Optional<Int>
+
+// STEP3:
+let suzuki = scoreOf["鈴木"]
+print(suzuki == nil) // true
+
+// STEP4:
+//エラー
+
+// STEP5:
+//let name = "鈴木"
+let name = "電子太郎"
+if let score = scoreOf[name] {
+    print("\(name)は\(score)点です")
+} else {
+    print("\(name)は名簿にありません")
+}
+// 鈴木は名簿にありません。
+//電子太郎は82点です
+
+
+// 予想1：96
+if let score = scoreOf["山田一郎"] {
+    print(score + 5)
+} else {
+    print("いません")
+}
+
+// 予想2： いません
+if let score = scoreOf["田中"] {
+    print(score + 5)
+} else {
+    print("いません")
+}
+
+// 予想3：　false
+let hanako = scoreOf["電子花子"]
+print(hanako == nil)
+
+
+//// 練習1：
+//if let score = scoreOf["山田一郎"] {
+//    print("山田一郎は \(score) 点です")
+//} else {
+//    print("山田一郎は名簿にありません")
+//}
+//// 山田一郎は 91 点です
+//
+////練習2：
+//let who = "田中"
+//if let score = scoreOf[who] {
+//    print("\(who)は \(score) 点です")
+//} else {
+//    print("\(who)は名簿にありません")
+//}
+//// 田中は名簿にありません
+//
+//// 練習3：
+//let student = "電子花子"
+//if let score = scoreOf[student] {
+//    if score >= 60 {
+//        print("合格です")
+//    } else {
+//        print("再テストです")
+//    }
+//} else {
+//    print("名簿にありません")
+//}
+
+
+// ??　の練習
+// STEP1:
+let guestScore = scoreOf["鈴木"] ?? 0
+print(guestScore) // 0
+print(type(of: guestScore)) // Int
+
+// STEP2:
+let taroPoint = scoreOf["電子太郎"] ?? 0
+print(taroPoint) // 82
+
+
+// 練習４: if let の組合わせ
+let visitors = ["山田一郎", "高橋", "電子花子"]
+var visitorTotal = 0
+for visitor in visitors {
+    if let score = scoreOf[visitor] {
+        print("\(visitor)は \(score) 点です")
+        visitorTotal += score
+    }
+}
+print(visitorTotal)
+// 山田一郎は 91 点です
+// 電子花子は 55 点です
+// 146
